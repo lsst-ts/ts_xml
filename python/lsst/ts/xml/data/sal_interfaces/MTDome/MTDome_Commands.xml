@@ -80,6 +80,30 @@
   </SALCommand>
   <SALCommand>
     <Subsystem>MTDome</Subsystem>
+    <EFDB_Topic>MTDome_command_parkLouvers</EFDB_Topic>
+    <Description>Move one or more louvers and then park those. The Louver enumeration describes the louver indices.</Description>
+    <item>
+      <EFDB_Name>position</EFDB_Name>
+      <Description>Desired percent open of each louver: 0 is fully closed, 100 is fully open, -1 is don't move and don't change the park status. If a louver already is at the commanded position, it will only be parked.</Description>
+      <IDL_Type>float</IDL_Type>
+      <Units>unitless</Units>
+      <Count>34</Count>
+    </item>
+  </SALCommand>
+  <SALCommand>
+    <Subsystem>MTDome</Subsystem>
+    <EFDB_Topic>MTDome_command_unparkLouvers</EFDB_Topic>
+    <Description>Unpark one or more louvers. The Louver enumeration describes the louver indices.</Description>
+    <item>
+      <EFDB_Name>unpark</EFDB_Name>
+      <Description>True if the louver needs to be unparked, false otherwise.</Description>
+      <IDL_Type>boolean</IDL_Type>
+      <Units>unitless</Units>
+      <Count>34</Count>
+    </item>
+  </SALCommand>
+  <SALCommand>
+    <Subsystem>MTDome</Subsystem>
     <EFDB_Topic>MTDome_command_closeShutter</EFDB_Topic>
     <Description>Close the shutter.</Description>
   </SALCommand>
