@@ -7,6 +7,11 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+
     steps:
       - uses: actions/checkout@v7
 
@@ -24,9 +29,12 @@ jobs:
           cd doc
           make html
 
-      - name: Upload to LSST the Docs
+      - name: Upload to Docverse
+        uses: lsst-sqre/docverse-upload@v2
+        with:
+          org: rubin
+          project: ts-xml
+          dir: doc/_build/html
+          github-token: ${{ github.token }}
+          comment-on-pr: "true"
         if: ${{ github.event_name == 'push' }}
-        env:
-          LTD_USERNAME: ${{ secrets.LTD_USERNAME }}
-          LTD_PASSWORD: ${{ secrets.LTD_PASSWORD }}
-        run: ltd upload --product ts-xml --gh --dir doc/_build/html
